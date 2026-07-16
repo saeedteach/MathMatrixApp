@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MathMatrixApp.Views.LinearSystem"
+             BackgroundColor="#112B47"
+             Title="حل دستگاه معادلات">
+
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="افزودن" />
+        <ToolbarItem Text="Salehi" />
+    </ContentPage.ToolbarItems>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" x:Name="Gr" />
+            <RowDefinition Height="330" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- ==================== پیام خطا / هشدار ==================== -->
+        <ScrollView x:Name="aboutText" 
+                    Grid.Row="0" 
+                    IsVisible="False" 
+                    BackgroundColor="#1E3A5F" 
+                    Padding="15">
+            <StackLayout Spacing="10">
+                <Label Text="توجه" 
+                       TextColor="White" 
+                       FontSize="Large" 
+                       HorizontalTextAlignment="Center" 
+                       FontAttributes="Bold" />
+
+                <Label x:Name="Sp" 
+                       TextColor="#FF6B6B" 
+                       FontSize="16" 
+                       HorizontalTextAlignment="Center" />
+
+                <Button Text="OK" 
+                        BackgroundColor="#C2185B" 
+                        TextColor="White" 
+                        CornerRadius="25"
+                        Margin="80,10,80,0" 
+                        Clicked="OnCloseButtonClicked" />
+
+                <Button Text="نمایش جواب به صورت لاگ‌تکس" 
+                        BackgroundColor="#2E7D32"
+                        TextColor="White"
+                        CornerRadius="10"
+                        HeightRequest="50"
+                        Margin="0,10,0,0"
+                        Clicked="OnShowLatexClicked" />
+            </StackLayout>
+        </ScrollView>
+
+        <!-- ==================== نمایش نتایج متنی ==================== -->
+        <ScrollView Grid.Row="1" BackgroundColor="#1E3A5F" Margin="0,0,0,2">
+            <StackLayout Padding="15" Spacing="12" FlowDirection="RightToLeft">
+
+                <Label Text="دستگاه معادلات:" 
+                       TextColor="Yellow" 
+                       FontSize="18" 
+                       FontAttributes="Bold" />
+
+                <Label Text="{Binding EquationsText}" 
+                       TextColor="White" 
+                       FontSize="16" />
+
+                <Label Text="جواب معادلات (X):" 
+                       TextColor="Yellow" 
+                       FontSize="18" 
+                       FontAttributes="Bold" />
+
+                <Label Text="{Binding SolutionText}" 
+                       TextColor="White" 
+                       FontSize="16" />
+
+            </StackLayout>
+        </ScrollView>
+
+        <!-- ==================== فرم ورود اطلاعات ==================== -->
+        <ScrollView Grid.Row="2" BackgroundColor="#1E3A5F">
+            <StackLayout Padding="20" Spacing="14" FlowDirection="RightToLeft">
+
+                <Label Text="حل دستگاه n معادله n مجهول" 
+                       TextColor="White" 
+                       FontSize="20" 
+                       HorizontalOptions="Center" 
+                       FontAttributes="Bold" />
+
+                <!-- تعداد مجهول‌ها -->
+                <Entry Text="{Binding NInput}"
+                       Placeholder="تعداد مجهول‌ها (مثلاً 3)"
+                       Keyboard="Numeric"
+                       BackgroundColor="#F5F5F5"
+                       TextColor="Black" />
+
+                <Label Text="ضرایب معادلات را سطری و با کاما وارد کنید:" 
+                       TextColor="#B0BEC5" FontSize="14" />
+
+                <!-- ماتریس ضرایب A -->
+                <Entry Text="{Binding AInput}"
+                       Placeholder="ضرایب ماتریس A (مانند: 1,2,3,4)"
+                       BackgroundColor="#F5F5F5"
+                       TextColor="Black" />
+
+                <!-- بردار C -->
+                <Entry Text="{Binding CInput}"
+                       Placeholder="درایه‌های بردار C (مانند: 5,6)"
+                       BackgroundColor="#F5F5F5"
+                       TextColor="Black" />
+
+                <!-- دکمه اول: محاسبه مجهول‌ها -->
+                <Button Text="محاسبه مجهول‌ها"
+                        BackgroundColor="#C62828"
+                        TextColor="White"
+                        CornerRadius="12"
+                        HeightRequest="55"
+                        Margin="0,10,0,0"
+                        Command="{Binding CalculateCommand}" />
+
+                <!-- دکمه دوم: نمایش خروجی بصری زیبای لاتک (پس از محاسبه) -->
+                <Button Text="نمایش جواب به صورت لاگ‌تکس (KaTeX)"
+                        BackgroundColor="#2E7D32"
+                        TextColor="White"
+                        CornerRadius="12"
+                        HeightRequest="55"
+                        Margin="0,5,0,0"
+                        Clicked="OnShowLatexClicked" />
+
+            </StackLayout>
+        </ScrollView>
+
+    </Grid>
+</ContentPage>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MathMatrixApp.Views.LatexPreviewPage"
+             Title="نمایش فرمول‌ها"
+             BackgroundColor="#112B47">
+
+    <Grid RowDefinitions="*, Auto" Padding="10">
+
+        <!-- استفاده از Fill به جای FillAndExpand منسوخ شده -->
+        <WebView x:Name="LatexWebView" 
+                 Grid.Row="0" 
+                 HorizontalOptions="Fill" 
+                 VerticalOptions="Fill" />
+
+        <Button Grid.Row="1" 
+                Text="کپی کد LaTeX" 
+                Clicked="OnCopyLatexClicked" 
+                BackgroundColor="#2E7D32" 
+                TextColor="White" 
+                Margin="10"
+                HeightRequest="50"
+                CornerRadius="10"/>
+    </Grid>
+</ContentPage>

@@ -1,0 +1,240 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="MathMatrixApp.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:MathMatrixApp.Views"
+    Title="MathMatrix"
+    FlyoutBehavior="Flyout"
+    FlyoutWidth="300"
+    FlyoutBackgroundColor="#112B47"
+    BackgroundColor="#112B47"
+    ForegroundColor="White"
+    FlowDirection="RightToLeft">
+
+    <!-- تعریف سراسری و پویای هدر با امضای تصویری Salehi -->
+    <Shell.TitleView>
+        <Grid ColumnDefinitions="*, Auto" Padding="10,0" HeightRequest="50" FlowDirection="RightToLeft">
+            <!-- نمایش خودکار عنوان هر صفحه فعال -->
+            <Label Text="{Binding Title, Source={RelativeSource AncestorType={x:Type ContentPage}}}"
+                   TextColor="White"
+                   FontSize="18"
+                   FontAttributes="Bold"
+                   VerticalOptions="Center"
+                   HorizontalOptions="Start" />
+
+            <!-- امضای تصویری شما در سمت چپ هدر -->
+            <Image Grid.Column="1"
+                   Source="salehi.png"
+                   HeightRequest="32"
+                   WidthRequest="90"
+                   Aspect="AspectFit"
+                   HorizontalOptions="End"
+                   VerticalOptions="Center" />
+        </Grid>
+    </Shell.TitleView>
+
+    <!-- منوی کشویی سفارشی شناور -->
+    <Shell.FlyoutContent>
+        <ScrollView VerticalScrollBarVisibility="Never">
+            <VerticalStackLayout Padding="16,24" Spacing="20">
+
+                <!-- هدر لوگوی اختصاصی شما (تعویض آیکون پیش‌فرض با برند شخصی شما) -->
+                <VerticalStackLayout Spacing="8" HorizontalOptions="Center" Margin="0,0,0,10">
+                    <Border Stroke="#00C4FF"
+                            StrokeThickness="2"
+                            StrokeShape="RoundRectangle 12"
+                            HeightRequest="80"
+                            WidthRequest="180"
+                            BackgroundColor="#1E3A5F"
+                            HorizontalOptions="Center"
+                            Padding="10">
+                        <!-- قرار دادن امضای برند شما به عنوان آرم اصلی منو -->
+                        <Image Source="salehi.png"
+                               Aspect="AspectFit"
+                               HeightRequest="60"
+                               WidthRequest="160" />
+                    </Border>
+                    <Label Text="ماتریس محاسب"
+                           TextColor="White"
+                           FontSize="20"
+                           FontAttributes="Bold"
+                           HorizontalOptions="Center"/>
+                    <Label Text="دستیار هوشمند ریاضی"
+                           TextColor="#B0BEC5"
+                           FontSize="12"
+                           HorizontalOptions="Center" />
+                </VerticalStackLayout>
+
+                <BoxView HeightRequest="1" Color="#2A4B7C" Margin="10,0" />
+
+                <!-- دکمه دسترسی سریع به صفحه راهنما از داخل منو -->
+                <Button Text="راهنمای جامع نرم‌افزار"
+                        Command="{Binding NavigationCommand}"
+                        CommandParameter="AboutPage"
+                        ImageSource="matrix_icon.png"
+                        Style="{StaticResource FloatingButtonStyle}" />
+
+                <!-- گروه اول: عملیات ماتریسی -->
+                <VerticalStackLayout Spacing="10" Margin="0,10,0,0">
+                    <Label Text="عملیات ماتریسی"
+                           TextColor="#00C4FF"
+                           FontSize="13"
+                           FontAttributes="Bold"
+                           Margin="10,0,0,5" />
+
+                    <Button Text="ماتریس و دترمینان"
+                            Command="{Binding NavigationCommand}"
+                            CommandParameter="Matrix"
+                            ImageSource="matrix_icon.png"
+                            Style="{StaticResource FloatingButtonStyle}" />
+
+                    <Button Text="توان ماتریس (Aⁿ)"
+                            Command="{Binding NavigationCommand}"
+                            CommandParameter="Power"
+                            ImageSource="matrix_icon.png"
+                            Style="{StaticResource FloatingButtonStyle}" />
+
+                    <Button Text="ضرب دو ماتریس (AB)"
+                            Command="{Binding NavigationCommand}"
+                            CommandParameter="MultiAB"
+                            ImageSource="matrix_icon.png"
+                            Style="{StaticResource FloatingButtonStyle}" />
+
+                    <Button Text="حل دستگاه معادلات"
+                            Command="{Binding NavigationCommand}"
+                            CommandParameter="LinearSystem"
+                            ImageSource="matrix_icon.png"
+                            Style="{StaticResource FloatingButtonStyle}" />
+                </VerticalStackLayout>
+
+                <!-- گروه دوم: ترکیب و جایگشت -->
+                <VerticalStackLayout Spacing="10" Margin="0,15,0,0">
+                    <Label Text="ترکیب و جایگشت"
+                           TextColor="#00C4FF"
+                           FontSize="13"
+                           FontAttributes="Bold"
+                           Margin="10,0,0,5" />
+
+                    <Button Text="جایگشت کامل رشته"
+                            Command="{Binding NavigationCommand}"
+                            CommandParameter="permutation"
+                            ImageSource="permutation_icon.png"
+                            Style="{StaticResource FloatingButtonStyle}" />
+
+                    <Button Text="جایگشت r تایی (nPr)"
+                            Command="{Binding NavigationCommand}"
+                            CommandParameter="nPr"
+                            ImageSource="permutation_icon.png"
+                            Style="{StaticResource FloatingButtonStyle}" />
+
+                    <Button Text="ترکیب r تایی (nCr)"
+                            Command="{Binding NavigationCommand}"
+                            CommandParameter="nCrPage"
+                            ImageSource="permutation_icon.png"
+                            Style="{StaticResource FloatingButtonStyle}" />
+
+                    <!-- صفحه زیرمجموعه‌ها اضافه شد -->
+                    <Button Text="زیر مجموعه‌ها"
+                            Command="{Binding NavigationCommand}"
+                            CommandParameter="SubSet"
+                            ImageSource="permutation_icon.png"
+                            Style="{StaticResource FloatingButtonStyle}" />
+                </VerticalStackLayout>
+
+                <!-- گروه سوم: رسم توابع -->
+                <VerticalStackLayout Spacing="10" Margin="0,15,0,0">
+                    <Label Text="رسم و تحلیل توابع"
+                           TextColor="#00C4FF"
+                           FontSize="13"
+                           FontAttributes="Bold"
+                           Margin="10,0,0,5" />
+
+                    <Button Text="رسم توابع دوبعدی و سه بعدی"
+                            Command="{Binding NavigationCommand}"
+                            CommandParameter="FunctionPlot"
+                            ImageSource="matrix_icon.png"
+                            Style="{StaticResource FloatingButtonStyle}" />
+                </VerticalStackLayout>
+
+            </VerticalStackLayout>
+        </ScrollView>
+    </Shell.FlyoutContent>
+
+    <!-- منابع و استایل دکمه‌های شناور نئونی -->
+    <Shell.Resources>
+        <ResourceDictionary>
+            <Style x:Key="FloatingButtonStyle" TargetType="Button">
+                <Setter Property="BackgroundColor" Value="#1E3A5F" />
+                <Setter Property="TextColor" Value="White" />
+                <Setter Property="FontSize" Value="14" />
+                <Setter Property="FontAttributes" Value="Bold" />
+                <Setter Property="CornerRadius" Value="12" />
+                <Setter Property="HeightRequest" Value="55" />
+                <Setter Property="Padding" Value="15,0" />
+                <Setter Property="HorizontalOptions" Value="Fill" />
+                <Setter Property="BorderColor" Value="#2A4B7C" />
+                <Setter Property="BorderWidth" Value="1" />
+                <Setter Property="ContentLayout" Value="Right,15" />
+                <Setter Property="VisualStateManager.VisualStateGroups">
+                    <VisualStateGroupList>
+                        <VisualStateGroup x:Name="CommonStates">
+                            <VisualState x:Name="Normal" />
+                            <VisualState x:Name="Pressed">
+                                <VisualState.Setters>
+                                    <Setter Property="BackgroundColor" Value="#00C4FF" />
+                                    <Setter Property="TextColor" Value="#112B47" />
+                                    <Setter Property="BorderColor" Value="White" />
+                                </VisualState.Setters>
+                            </VisualState>
+                        </VisualStateGroup>
+                    </VisualStateGroupList>
+                </Setter>
+            </Style>
+        </ResourceDictionary>
+    </Shell.Resources>
+
+    <!-- ثبت صفحات در ساختار ناوبری شل -->
+    <!-- قرارگیری AboutPage در خط اول تضمین می‌کند که برنامه با این صفحه بالا می‌آید -->
+    <ShellContent Title="درباره نرم‌افزار"
+                  ContentTemplate="{DataTemplate local:AboutPage}"
+                  Route="AboutPage" />
+
+    <ShellContent Title="ماتریس و دترمینان"
+                  ContentTemplate="{DataTemplate local:Matrix}"
+                  Route="Matrix" />
+
+    <ShellContent Title="توان ماتریس"
+                  ContentTemplate="{DataTemplate local:Power}"
+                  Route="Power" />
+
+    <ShellContent Title="ضرب دو ماتریس"
+                  ContentTemplate="{DataTemplate local:MultiAB}"
+                  Route="MultiAB" />
+
+    <ShellContent Title="حل دستگاه معادلات"
+                  ContentTemplate="{DataTemplate local:LinearSystem}"
+                  Route="LinearSystem" />
+
+    <ShellContent Title="جایگشت کامل"
+                  ContentTemplate="{DataTemplate local:permutation}"
+                  Route="permutation" />
+
+    <ShellContent Title="جایگشت nPr"
+                  ContentTemplate="{DataTemplate local:nPr}"
+                  Route="nPr" />
+
+    <ShellContent Title="ترکیب nCr"
+                  ContentTemplate="{DataTemplate local:nCrPage}"
+                  Route="nCrPage" />
+
+    <!-- صفحه زیرمجموعه‌ها اضافه شد -->
+    <ShellContent Title="زیر مجموعه‌ها"
+                  ContentTemplate="{DataTemplate local:SubSet}"
+                  Route="SubSet" />
+
+    <ShellContent Title="رسم توابع"
+                  ContentTemplate="{DataTemplate local:FunctionPlot}"
+                  Route="FunctionPlot" />
+
+</Shell>

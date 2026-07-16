@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MathMatrixApp.Views.AboutPage"
+             Title="درباره نرم‌افزار"
+             BackgroundColor="#112B47"
+             FlowDirection="RightToLeft">
+
+    <ScrollView VerticalScrollBarVisibility="Always" Padding="20">
+        <VerticalStackLayout Spacing="20">
+
+            <!-- لوگو و برند -->
+            <Image Source="salehi.png" 
+                   HeightRequest="80" 
+                   HorizontalOptions="Center" 
+                   Margin="0,10,0,10" />
+
+            <Label Text="به ماتریس محاسب خوش آمدید"
+                   TextColor="#00C4FF"
+                   FontSize="22"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center"
+                   HorizontalTextAlignment="Center"/>
+
+            <Label Text="نسخه ۱.۰.۰ — دستیار تخصصی مهندسی و ریاضی"
+                   TextColor="#8FA3B8"
+                   FontSize="13"
+                   HorizontalOptions="Center" />
+
+            <BoxView HeightRequest="1" Color="#2A4B7C" Margin="0,10" />
+
+            <!-- بخش توضیحات -->
+            <VerticalStackLayout Spacing="15">
+
+                <!-- عملیات ماتریس‌ها -->
+                <Frame BackgroundColor="#1E3A5F" BorderColor="#2A4B7C" CornerRadius="12" Padding="15">
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="📐 بخش عملیات ماتریس‌ها"
+                               TextColor="#00C4FF"
+                               FontSize="16"
+                               FontAttributes="Bold" />
+                        <Label Text="در این بخش می‌توانید ماتریس‌های مختلف را تعریف کرده، دترمینان آن‌ها را بگیرید، ماتریس‌ها را در هم ضرب کنید یا آن‌ها را به توان‌های دلخواه برسانید. همچنین ابزار حل دستگاه معادلات خطی چند مجهولی با نمایش دقیق فرمول‌های لاگ‌تکس برای شما آماده شده است."
+                               TextColor="White"
+                               FontSize="14"
+                               LineHeight="1.5"/>
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- ترکیب و جایگشت -->
+                <Frame BackgroundColor="#1E3A5F" BorderColor="#2A4B7C" CornerRadius="12" Padding="15">
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="🧮 ترکیب و جایگشت"
+                               TextColor="#00C4FF"
+                               FontSize="16"
+                               FontAttributes="Bold" />
+                        <Label Text="محاسبه انواع جایگشت‌های کامل یک رشته متنی، فرمول‌های جایگشت چندتایی (nPr) و ترکیب (nCr) با سرعت فوق‌العاده بالا به همراه نمایش فرمول‌نویسی استاندارد ریاضی."
+                               TextColor="White"
+                               FontSize="14"
+                               LineHeight="1.5"/>
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- زیرمجموعه‌ها -->
+                <Frame BackgroundColor="#1E3A5F" BorderColor="#2A4B7C" CornerRadius="12" Padding="15">
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="🌿 محاسبه زیرمجموعه‌ها"
+                               TextColor="#00C4FF"
+                               FontSize="16"
+                               FontAttributes="Bold" />
+                        <Label Text="با این ابزار می‌توانید تمام زیرمجموعه‌های ممکن (مجموعه توان یا Power Set) یک مجموعه از اعضا را با دقت بالا استخراج کرده و ساختار آن‌ها را تحلیل کنید."
+                               TextColor="White"
+                               FontSize="14"
+                               LineHeight="1.5"/>
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- رسم و تحلیل نمودار توابع (به‌روزرسانی شده) -->
+                <Frame BackgroundColor="#1E3A5F" BorderColor="#2A4B7C" CornerRadius="12" Padding="15">
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="📈 رسم و تحلیل نمودار توابع"
+                               TextColor="#00C4FF"
+                               FontSize="16"
+                               FontAttributes="Bold" />
+
+                        <!-- متن ویرایش‌شده -->
+                        <Label Text="توابع ریاضی دوبعدی و سه‌بعدی خود را وارد کنید. نمودارهای دوبعدی به صورت محلی و آفلاین رسم می‌شوند، اما بخش رسم نمودار سه‌بعدی به صورت آنلاین و تعاملی عمل می‌کند. می‌توانید نمودار را بچرخانید، بزرگ و کوچک کنید و رفتار توابع در فضای سه‌بعدی را به راحتی تحلیل نمایید."
+                               TextColor="White"
+                               FontSize="14"
+                               LineHeight="1.5"/>
+                    </VerticalStackLayout>
+                </Frame>
+
+            </VerticalStackLayout>
+
+            <!-- دکمه منو -->
+            <Button Text="باز کردن منوی ابزارها"
+                    BackgroundColor="#00C4FF"
+                    TextColor="#112B47"
+                    FontAttributes="Bold"
+                    CornerRadius="25"
+                    HeightRequest="50"
+                    Margin="0,15,0,30"
+                    Clicked="OnOpenMenuClicked"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

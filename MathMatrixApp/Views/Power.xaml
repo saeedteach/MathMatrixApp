@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MathMatrixApp.Views.Power"
+             BackgroundColor="#112B47"
+             Title="توان ماتریس مربعی"
+             FlowDirection="RightToLeft">
+
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="افزودن" />
+        <ToolbarItem Text="Salehi" />
+    </ContentPage.ToolbarItems>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <!-- پیام خطا / هشدار کشویی پویا -->
+            <RowDefinition Height="Auto" x:Name="Gr" />
+            <!-- بدنه اصلی اسکرول شونده برای نمایش ورودی‌ها -->
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- پیام خطا / هشدار کشویی -->
+        <ScrollView x:Name="aboutText" Grid.Row="0" IsVisible="False" BackgroundColor="#1E3A5F" Padding="15">
+            <VerticalStackLayout Spacing="10" HorizontalOptions="Center">
+                <Label Text="توجه" TextColor="#FF5252" FontSize="18" FontAttributes="Bold" HorizontalTextAlignment="Center" />
+                <Label x:Name="Sp" TextColor="White" FontSize="15" HorizontalTextAlignment="Center" />
+                <Button Text="متوجه شدم" 
+                        BackgroundColor="#FF5252" 
+                        TextColor="White" 
+                        CornerRadius="20" 
+                        HeightRequest="40"
+                        WidthRequest="120"
+                        Margin="0,10,0,0" 
+                        Clicked="OnCloseButtonClicked" />
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- بدنه اصلی صفحه -->
+        <ScrollView Grid.Row="1" VerticalScrollBarVisibility="Always">
+            <VerticalStackLayout Padding="20" Spacing="20">
+
+                <Label Text="محاسبه توان یک ماتریس مربعی" 
+                       TextColor="White" 
+                       FontSize="20" 
+                       FontAttributes="Bold"
+                       HorizontalOptions="Center" 
+                       Margin="0,5" />
+
+                <!-- کارت ورود اطلاعات و کنترل‌ها -->
+                <Border Stroke="#2A4B7C"
+                        StrokeThickness="1"
+                        StrokeShape="RoundRectangle 12"
+                        BackgroundColor="#1E3A5F"
+                        Padding="15">
+                    <VerticalStackLayout Spacing="15">
+
+                        <Label Text="ورودی اطلاعات ماتریس" TextColor="#29B6F6" FontSize="14" FontAttributes="Bold" />
+
+                        <!-- مرتبه ماتریس -->
+                        <Entry Text="{Binding SizeInput}"
+                               Placeholder="مرتبه ماتریس مربعی (مثال: 3)"
+                               Keyboard="Numeric"
+                               BackgroundColor="#112B47"
+                               TextColor="White"
+                               PlaceholderColor="#55FFFFFF" />
+
+                        <!-- درایه‌ها -->
+                        <Label Text="درایه‌ها را به صورت سطری و با کاما جدا کنید:" 
+                               TextColor="#B0BEC5" 
+                               FontSize="12" />
+
+                        <Entry Text="{Binding MatrixInput}"
+                               Placeholder="مثال: 1,2,3,4,5,6,7,8,9"
+                               BackgroundColor="#112B47"
+                               TextColor="White"
+                               PlaceholderColor="#55FFFFFF" />
+
+                        <!-- توان n -->
+                        <Entry Text="{Binding PowerInput}"
+                               Placeholder="توان ماتریس n (مثال: 3)"
+                               Keyboard="Numeric"
+                               BackgroundColor="#112B47"
+                               TextColor="White"
+                               PlaceholderColor="#55FFFFFF" />
+
+                        <!-- وضعیت محاسبات -->
+                        <Label Text="{Binding StatusMessage}" 
+                               TextColor="Yellow" 
+                               FontSize="14" 
+                               HorizontalOptions="Center" 
+                               HorizontalTextAlignment="Center"
+                               Margin="0,5" />
+
+                        <!-- دکمه‌های عملیات چیده شده به صورت ردیفی تمیز -->
+                        <VerticalStackLayout Spacing="10" Margin="0,10,0,0">
+                            <Button Text="محاسبه ماتریس به توان n"
+                                    BackgroundColor="#1565C0"
+                                    TextColor="White"
+                                    FontAttributes="Bold"
+                                    CornerRadius="10"
+                                    HeightRequest="50"
+                                    Command="{Binding CalculatePowerCommand}" />
+
+                            <Button Text="نمایش بصری فرمول‌ها و جواب (KaTeX)"
+                                    BackgroundColor="#2E7D32"
+                                    TextColor="White"
+                                    FontAttributes="Bold"
+                                    CornerRadius="10"
+                                    HeightRequest="50"
+                                    Clicked="OnShowLatexClicked" />
+                        </VerticalStackLayout>
+
+                    </VerticalStackLayout>
+                </Border>
+
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>

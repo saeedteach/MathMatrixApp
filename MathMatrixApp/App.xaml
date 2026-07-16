@@ -1,0 +1,26 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Application xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MathMatrixApp.App">
+
+    <Application.Resources>
+
+        <!-- ==================== رنگ‌های سراسری ==================== -->
+        <Color x:Key="PrimaryColor">#1565C0</Color>
+        <Color x:Key="SecondaryColor">#FFFFFF</Color>
+        <Color x:Key="BackgroundColor">#F5F7FA</Color>
+
+        <!-- ==================== استایل‌های سراسری ==================== -->
+        <Style TargetType="Button">
+            <Setter Property="BackgroundColor" Value="{StaticResource PrimaryColor}" />
+            <Setter Property="TextColor" Value="White" />
+            <Setter Property="CornerRadius" Value="8" />
+        </Style>
+
+        <Style TargetType="Label">
+            <Setter Property="TextColor" Value="#1C1C1E" />
+        </Style>
+
+    </Application.Resources>
+
+</Application>
